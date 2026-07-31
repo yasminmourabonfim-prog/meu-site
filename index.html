@@ -1,0 +1,817 @@
+<!DOCTYPE html>  
+
+<html lang="pt-br">  
+
+  
+
+<head>  
+
+<meta charset="UTF-8">  
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+
+<title>Água Invisível</title>  
+
+  
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap" rel="stylesheet">  
+
+  
+
+<style>  
+
+  
+
+:root {  
+
+  --escala: 1;  
+
+  --cor-barra: #00c46a; 
+
+}  
+
+  
+
+* {  
+
+  margin: 0;  
+
+  padding: 0;  
+
+  box-sizing: border-box;  
+
+  font-family: 'Fredoka', sans-serif;  
+
+}  
+
+  
+
+html {  
+
+  scroll-behavior: smooth;  
+
+}  
+
+  
+
+body {  
+
+  background: #f5f7fb;  
+
+  color: #1f2a37;  
+
+  transition: 0.3s ease;  
+
+  font-size: calc(16px * var(--escala));  
+
+  line-height: 1.6;  
+
+}  
+
+  
+
+body.dark {  
+
+  background: #0f172a;  
+
+  color: #e5e7eb;  
+
+}  
+
+  
+
+body.dark .topbar {  
+
+  background: #111827;  
+
+}  
+
+  
+
+body.dark .logo {  
+
+  color: #e5e7eb;  
+
+}  
+
+  
+
+.topbar {  
+
+  display: flex; 
+
+  justify-content: space-between;  
+
+  align-items: center;  
+
+  padding: 16px 30px;  
+
+  background: white;  
+
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);  
+
+  gap: 15px;  
+
+}  
+
+  
+
+.logo {  
+
+  font-size: 22px;  
+
+  font-weight: bold;  
+
+  color: #0a4a7a;  
+
+}  
+
+  
+
+.font-controls {  
+
+  display: flex;  
+
+  gap: 8px;  
+
+}  
+
+  
+
+.font-controls button {  
+
+  padding: 8px 12px;  
+
+  border-radius: 10px;  
+
+  border: none;  
+
+  cursor: pointer;  
+
+  background: #e5e7eb;  
+
+  font-weight: bold;  
+
+}  
+
+  
+
+.btn, .btn-calc {  
+
+  background: linear-gradient(135deg, #00c46a, #00a85a);  
+
+  color: white;  
+
+  padding: calc(16px * var(--escala)) calc(42px * var(--escala));  
+
+  border-radius: 30px;  
+
+  border: none;  
+
+  cursor: pointer;  
+
+  position: relative;  
+
+  overflow: hidden;  
+
+  font-weight: bold;  
+
+  box-shadow: 0 8px 20px rgba(0,196,106,0.35);  
+
+  transition: 0.25s;  
+
+  text-decoration: none;  
+
+  display: inline-block;  
+
+  font-size: calc(18px * var(--escala));  
+
+  letter-spacing: 1px;  
+
+}  
+
+  
+
+.btn:hover, .btn-calc:hover {  
+
+  transform: translateY(-3px) scale(1.05);  
+
+}  
+
+  
+
+.btn::after, .btn-calc::after {  
+
+  content: "";  
+
+  position: absolute;  
+
+  width: 200%;  
+
+  height: 200%;  
+
+  top: -50%;  
+
+  left: -50%;  
+
+  background: rgba(255,255,255,0.15);  
+
+  transform: rotate(25deg);  
+
+  transition: 0.5s;  
+
+}  
+
+  
+
+.btn:hover::after, .btn-calc:hover::after {  
+
+  left: 100%;  
+
+}  
+
+  
+
+.hero {  
+
+  height: 85vh;  
+
+  background: linear-gradient(135deg, #5FE8D0, #69A1FF);  
+
+  display: flex;  
+
+  flex-direction: column;  
+
+  justify-content: center;  
+
+  align-items: center;  
+
+  color: #083a66;  
+
+  text-align: center;  
+
+  position: relative;  
+
+  overflow: hidden;  
+
+  gap: 20px;  
+
+}  
+
+  
+
+.hero h1 {  
+
+  font-size: calc(75px * var(--escala));  
+
+  animation: fadeUp 1s ease; 
+
+}  
+
+  
+
+.hero p {  
+
+  font-size: calc(24px * var(--escala));  
+
+  animation: fadeUp 1.2s ease; 
+
+}  
+
+  
+
+body.dark .hero {  
+
+  background: linear-gradient(135deg, #0ea5e9, #1e3a8a);  
+
+}  
+
+  
+
+.bubble {  
+
+  position: absolute;  
+
+  border-radius: 50%;  
+
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.8), rgba(255,255,255,0.1) 60%, rgba(255,255,255,0.05));  
+
+  filter: blur(1px);  
+
+  animation: float 6s ease-in-out infinite;  
+
+  box-shadow: inset -10px -10px 20px rgba(255,255,255,0.3); 
+
+}  
+
+ 
+
+.bubble::after { 
+
+  content: ""; 
+
+  position: absolute; 
+
+  top: 20%; 
+
+  left: 25%; 
+
+  width: 25%; 
+
+  height: 25%; 
+
+  background: rgba(255,255,255,0.7); 
+
+  border-radius: 50%; 
+
+  filter: blur(3px); 
+
+} 
+
+  
+
+.b1 { width: 120px; height: 120px; top: 60px; left: 80px; }  
+
+.b2 { width: 100px; height: 100px; top: 120px; right: 100px; animation-delay:1s;}  
+
+.b3 { width: 90px; height: 90px; bottom: 80px; left: 20%; animation-delay:2s;}  
+
+  
+
+@keyframes float {  
+
+  0% { transform: translateY(0); }  
+
+  50% { transform: translateY(-20px); }  
+
+  100% { transform: translateY(0); }  
+
+}  
+
+ 
+
+@keyframes fadeUp { 
+
+  from { opacity: 0; transform: translateY(20px); } 
+
+  to { opacity: 1; transform: translateY(0); } 
+
+} 
+
+  
+
+.conteudo {  
+
+  padding: 60px 20px;  
+
+  text-align: center;  
+
+}  
+
+  
+
+h2 {  
+
+  margin-bottom: 15px;  
+
+}  
+
+  
+
+.calc {  
+
+  margin-top: 40px;  
+
+  background: white;  
+
+  padding: 35px;  
+
+  border-radius: 20px;  
+
+  max-width: 520px;  
+
+  margin-left: auto;  
+
+  margin-right: auto;  
+
+  text-align: left;  
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);  
+
+  font-size: calc(1.15em * var(--escala));  
+
+  display: flex; 
+
+  flex-direction: column; 
+
+  gap: 10px; 
+
+}  
+
+  
+
+body.dark .calc {  
+
+  background: #111827;  
+
+}  
+
+  
+
+.calc label {  
+
+  display: block;  
+
+  margin-top: 20px;  
+
+  margin-bottom: 6px;  
+
+  font-size: calc(1.1em * var(--escala)); 
+
+}  
+
+  
+
+select, input {  
+
+  width: 100%;  
+
+  padding: 14px;  
+
+  border-radius: 12px;  
+
+  border: 1px solid #ccc;  
+
+  font-size: calc(15px + (var(--escala) * 2px)); 
+
+}  
+
+ 
+
+option { 
+
+  font-size: calc(14px + (var(--escala) * 1.5px)); 
+
+} 
+
+  
+
+.result {  
+
+  margin-top: 20px;  
+
+  padding: 15px;  
+
+  background: #eef6ff;  
+
+  border-radius: 12px;  
+
+  text-align: center;  
+
+}  
+
+  
+
+body.dark .result {  
+
+  background: #1f2937;  
+
+}  
+
+  
+
+#barra {  
+
+  height: 100%;  
+
+  width: 0%;  
+
+  background: var(--cor-barra);  
+
+  transition: 0.6s ease;  
+
+}  
+
+  
+
+</style>  
+
+</head>  
+
+  
+
+<body>  
+
+  
+
+<header class="topbar">  
+
+  <div class="logo">💧 Água Invisível</div>  
+
+  
+
+  <div class="font-controls">  
+
+    <button onclick="mudarFonte(0.85)">A--</button>  
+
+    <button onclick="mudarFonte(0.95)">A-</button>  
+
+    <button onclick="mudarFonte(1)">A</button>  
+
+    <button onclick="mudarFonte(1.1)">A+</button>  
+
+    <button onclick="mudarFonte(1.25)">A++</button>  
+
+  </div>  
+
+  
+
+  <button id="darkBtn" class="btn-calc" onclick="toggleDark()">🌙 Modo escuro</button>  
+
+</header>  
+
+  
+
+<section class="hero">  
+
+<div class="bubble b1"></div>  
+
+<div class="bubble b2"></div>  
+
+<div class="bubble b3"></div>  
+
+  
+
+<h1>Água Invisível</h1>  
+
+<p>Descubra quanta água você consome sem perceber</p>  
+
+<a href="#calc" class="btn">EXPLORAR</a>  
+
+</section>  
+
+  
+
+<main id="calc" class="conteudo">  
+
+  
+
+<h2>O que é a pegada hídrica?</h2>  
+
+<p id="textoInformativo">A pegada hídrica representa o uso de água invisível no consumo diário.</p>  
+
+  
+
+<button class="btn-calc" onclick="lerConteudo()" style="margin-bottom: 20px;">🔊 Ouvir conteúdo</button>  
+
+  
+
+<div class="calc">  
+
+  
+
+<label>Produto</label>  
+
+<select id="item">  
+
+<option value="leite">Copo de leite</option>  
+
+<option value="carne">Carne bovina (1kg)</option>  
+
+<option value="camiseta">Camiseta de algodão</option>  
+
+<option value="banana">Banana (unidade)</option>  
+
+<option value="ovo">Ovo (unidade)</option>  
+
+</select>  
+
+  
+
+<label>Quantidade (máx. 100)</label>  
+
+<input type="number" id="quantidade" value="1" min="1" max="100">  
+
+  
+
+<button class="btn-calc" onclick="calcular()">Calcular impacto</button>  
+
+  
+
+<div id="resultado" class="result" style="display:none;"></div>  
+
+  
+
+<div id="barraContainer" style="margin-top:20px; display:none;">  
+
+  <div style="height:10px; background:#ddd; border-radius:10px; overflow:hidden;">  
+
+    <div id="barra"></div>  
+
+  </div>  
+
+</div>  
+
+  
+
+</div>  
+
+</main>  
+
+  
+
+<script>  
+
+  
+
+const agua = {  
+
+  leite: 200,  
+
+  carne: 15000,  
+
+  camiseta: 2500,  
+
+  banana: 160,  
+
+  ovo: 200  
+
+};  
+
+  
+
+function mudarFonte(valor) {  
+
+  document.documentElement.style.setProperty('--escala', valor);  
+
+}  
+
+  
+
+const inputQtd = document.getElementById("quantidade");  
+
+  
+
+inputQtd.addEventListener("input", () => {  
+
+  let val = parseInt(inputQtd.value);  
+
+  if (isNaN(val) || val < 1) val = 1;  
+
+  if (val > 100) val = 100;  
+
+  inputQtd.value = val;  
+
+});  
+
+  
+
+inputQtd.addEventListener("wheel", (e) => e.preventDefault()); 
+
+  
+
+function calcular() {  
+
+  const item = document.getElementById("item").value;  
+
+  const qtd = parseInt(inputQtd.value);  
+
+  const total = agua[item] * qtd;  
+
+  
+
+  let nivel = ""; 
+
+  let porcentagem = 0; 
+
+  let cor = ""; 
+
+ 
+
+  if (total < 500) { 
+
+    nivel = "baixo"; 
+
+    porcentagem = 30; 
+
+    cor = "#00c46a"; 
+
+  } else if (total < 3000) { 
+
+    nivel = "moderado"; 
+
+    porcentagem = 60; 
+
+    cor = "#facc15"; 
+
+  } else { 
+
+    nivel = "alto"; 
+
+    porcentagem = 100; 
+
+    cor = "#ef4444"; 
+
+  } 
+
+  
+
+  let banhosTexto = `Isso equivale a aproximadamente ${Math.round(total / 50)} banhos de 10 minutos.`;  
+
+  
+
+  const resDiv = document.getElementById("resultado"); 
+
+  resDiv.style.display = "block"; 
+
+  resDiv.innerHTML = `  
+
+  <div>  
+
+    <p style="font-size: 1.2rem;"><strong>${total.toLocaleString('pt-BR')}</strong> litros de água invisível.</p>  
+
+    <p style="margin: 8px 0; font-size: 0.95rem; opacity: 0.8;">${banhosTexto}</p>  
+
+    <p style="color: ${cor}; font-weight: bold; letter-spacing: 1px;">CONSUMO ${nivel.toUpperCase()}</p>  
+
+  </div>  
+
+  `;  
+
+  
+
+  document.documentElement.style.setProperty('--cor-barra', cor); 
+
+  document.getElementById("barraContainer").style.display = "block";  
+
+  setTimeout(() => { 
+
+    document.getElementById("barra").style.width = porcentagem + "%";  
+
+  }, 50); 
+
+}  
+
+  
+
+document.getElementById("item").addEventListener("change", () => {  
+
+  inputQtd.value = 1;  
+
+  const resDiv = document.getElementById("resultado"); 
+
+  resDiv.innerHTML = "";  
+
+  resDiv.style.display = "none"; 
+
+  document.getElementById("barraContainer").style.display = "none";  
+
+  document.getElementById("barra").style.width = "0%"; 
+
+});  
+
+  
+
+function toggleDark() {  
+
+  const body = document.body;  
+
+  body.classList.toggle("dark"); 
+
+   
+
+  const botao = document.getElementById("darkBtn"); 
+
+  if(body.classList.contains("dark")) { 
+
+    botao.innerHTML = "☀️ Modo claro"; 
+
+  } else { 
+
+    botao.innerHTML = "🌙 Modo escuro"; 
+
+  } 
+
+} 
+
+ 
+
+function lerConteudo() { 
+
+  const texto = document.getElementById("textoInformativo").innerText; 
+
+  const tts = new SpeechSynthesisUtterance(texto); 
+
+  tts.lang = 'pt-BR'; 
+
+  window.speechSynthesis.cancel(); 
+
+  window.speechSynthesis.speak(tts); 
+
+} 
+
+</script>  
+
+</body>  
+
+</html> 
